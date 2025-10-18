@@ -1,0 +1,994 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>اشتراك كورس مونتاج - مصحح نهائي</title>
+
+
+    <!-- خطوط -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+    <style>
+        :root {
+            --bg1: #6a11cb;
+            --bg2: #2575fc;
+            --card: #ffffff;
+            --accent: #2575fc;
+            --accent2: #6a11cb;
+            --muted: #64748b;
+            --success: #16a34a;
+            --danger: #ef4444;
+            --radius: 12px;
+        }
+
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        html, body {
+            height: 100%;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, var(--bg1), var(--bg2));
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            min-height: 100vh;
+            width: 100%;
+            line-height: 1.5;
+        }
+
+
+        /* حاوية رئيسية */
+        .container {
+            width: 100%;
+            max-width: 920px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 100%;
+            padding: 8px 0;
+        }
+
+
+        /* بطاقة النموذج */
+        .card {
+            width: 100%;
+            background: var(--card);
+            border-radius: 20px;
+            padding: 24px 20px;
+            box-shadow: 0 20px 60px rgba(2, 6, 23, 0.3);
+            overflow: visible;
+            margin-bottom: 20px;
+        }
+
+
+        /* عنوان */
+        .header {
+            text-align: right;
+            margin-bottom: 28px;
+            padding: 0 4px;
+        }
+
+
+        .header h1 {
+            font-family: 'Tajawal', sans-serif;
+            font-size: 24px;
+            color: #0f172a;
+            margin-bottom: 12px;
+            line-height: 1.3;
+            font-weight: 700;
+        }
+
+
+        .header p {
+            color: var(--muted);
+            font-size: 15px;
+            text-align: right;
+            line-height: 1.5;
+        }
+
+
+        /* شبكة الحقول */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+        }
+
+
+        @media (min-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+            }
+            
+            .header h1 {
+                font-size: 28px;
+            }
+            
+            .card {
+                padding: 32px 28px;
+            }
+        }
+
+
+        /* مجموعة إدخال */
+        .input-group {
+            position: relative;
+            margin-bottom: 6px;
+        }
+
+
+        .icon-slot {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            opacity: 0.9;
+            color: #6b7280;
+            z-index: 2;
+            font-size: 16px;
+        }
+
+
+        input, textarea {
+            width: 100%;
+            padding: 16px 48px 16px 16px;
+            border-radius: 12px;
+            border: 1.5px solid #e9f0fb;
+            font-size: 16px;
+            color: #0f172a;
+            background: #fff;
+            transition: all 0.2s ease;
+            direction: rtl;
+            text-align: right;
+            box-shadow: 0 4px 12px rgba(2, 6, 23, 0.05);
+            font-family: 'Cairo', sans-serif;
+            -webkit-appearance: none;
+        }
+
+
+        input::placeholder, textarea::placeholder {
+            color: #98a2b3;
+            opacity: 1;
+            font-size: 15px;
+        }
+
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+            padding-top: 14px;
+            line-height: 1.5;
+        }
+
+
+        /* التركيز */
+        input:focus, textarea:focus, .select-btn:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 6px 20px rgba(37, 117, 252, 0.15);
+            transform: translateY(-1px);
+        }
+
+
+        /* full width */
+        .full {
+            grid-column: 1 / -1;
+        }
+
+
+        /* زر */
+        .actions {
+            margin-top: 28px;
+            display: flex;
+            justify-content: center;
+        }
+
+
+        .btn {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            color: #fff;
+            padding: 18px 32px;
+            border-radius: 14px;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 17px;
+            box-shadow: 0 12px 30px rgba(37, 117, 252, 0.2);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            width: 100%;
+            justify-content: center;
+            min-height: 58px;
+        }
+
+
+        @media (min-width: 480px) {
+            .btn {
+                width: auto;
+                padding: 18px 40px;
+            }
+        }
+
+
+        .btn:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 40px rgba(37, 117, 252, 0.3);
+        }
+
+
+        .btn:active:not(:disabled) {
+            transform: translateY(-1px);
+        }
+
+
+        .btn:disabled {
+            opacity: .8;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+
+        /* loader داخل الزر */
+        .loader {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            border-right-color: #fff;
+            animation: spin 1s linear infinite;
+        }
+
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+
+        /* رسائل */
+        .message {
+            margin-top: 20px;
+            display: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-weight: 600;
+            text-align: center;
+            font-size: 15px;
+        }
+
+
+        .message.success {
+            background: #ecfdf5;
+            color: #065f46;
+            border: 1.5px solid rgba(34, 197, 94, 0.15)
+        }
+
+
+        .message.error {
+            background: #fff5f5;
+            color: #7f1d1d;
+            border: 1.5px solid rgba(239, 68, 68, 0.1)
+        }
+
+
+        /* custom select */
+        .custom-select {
+            position: relative;
+        }
+
+
+        .select-btn {
+            width: 100%;
+            padding: 16px 48px 16px 16px;
+            border-radius: 12px;
+            border: 1.5px solid #e9f0fb;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            cursor: pointer;
+            text-align: right;
+            direction: rtl;
+            font-family: 'Cairo', sans-serif;
+            font-size: 16px;
+            color: #0f172a;
+            box-shadow: 0 4px 12px rgba(2, 6, 23, 0.05);
+            transition: all 0.2s ease;
+            min-height: 56px;
+        }
+
+
+        .select-btn:hover {
+            border-color: #cbd5e1;
+        }
+
+
+        .select-btn .selected-text {
+            color: #0f172a;
+        }
+
+
+        .select-btn .placeholder {
+            color: #98a2b3;
+        }
+
+
+        .caret {
+            margin-left: 8px;
+            color: #7b7b7b;
+            transition: transform 0.2s ease;
+            font-size: 14px;
+        }
+
+
+        .custom-select.active .caret {
+            transform: rotate(180deg);
+        }
+
+
+        /* صندوق الخيارات */
+        .options {
+            position: absolute;
+            right: 0;
+            left: 0;
+            top: calc(100% + 8px);
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 12px 40px rgba(2, 6, 23, 0.15);
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            opacity: 0;
+            z-index: 60;
+            border: 1px solid #f1f5f9;
+        }
+
+
+        .options.open {
+            max-height: 320px;
+            opacity: 1;
+            padding: 8px;
+            overflow: auto;
+        }
+
+
+        /* خيار */
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            direction: rtl;
+            text-align: right;
+            transition: all 0.2s ease;
+            margin-bottom: 4px;
+        }
+
+
+        .option:hover {
+            background: rgba(37, 117, 252, 0.06);
+            transform: translateY(-1px);
+        }
+
+
+        .option .opt-icon {
+            width: 22px;
+            height: 22px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #5b6b7a;
+            font-size: 15px;
+        }
+
+
+        .option.active {
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(37, 117, 252, 0.2);
+        }
+
+
+        .option.active .opt-icon {
+            color: #fff;
+        }
+
+
+        /* overlay النجاح */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(2, 6, 23, 0.7);
+            visibility: hidden;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 9999;
+            padding: 20px;
+            backdrop-filter: blur(4px);
+        }
+
+
+        .overlay.show {
+            visibility: visible;
+            opacity: 1;
+        }
+
+
+        .overlay-card {
+            background: #fff;
+            padding: 28px 24px;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 24px 80px rgba(2, 6, 23, 0.3);
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+        }
+
+
+        .overlay.show .overlay-card {
+            transform: translateY(0);
+        }
+
+
+        .check {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            color: #fff;
+            font-size: 32px;
+            background: linear-gradient(135deg, var(--success), #16a34a);
+            box-shadow: 0 12px 36px rgba(22, 163, 74, 0.2);
+        }
+
+
+        .overlay-card h3 {
+            font-family: 'Tajawal', sans-serif;
+            font-size: 22px;
+            margin-bottom: 12px;
+            color: #0f172a;
+        }
+
+
+        .overlay-card p {
+            color: var(--muted);
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+
+        .note {
+            font-size: 14px;
+            color: var(--muted);
+            margin-top: 20px;
+            text-align: right;
+            line-height: 1.6;
+            padding: 0 4px;
+        }
+
+
+        /* تحسين ارتفاع الشريط التمرير داخل options */
+        .options::-webkit-scrollbar {
+            width: 6px
+        }
+
+
+        .options::-webkit-scrollbar-thumb {
+            background: rgba(10, 10, 10, 0.1);
+            border-radius: 8px
+        }
+
+
+        /* تحسينات للأيقونات */
+        .fa-icon {
+            font-size: 16px;
+            width: 20px;
+            text-align: center;
+        }
+
+
+        /* إصلاحات للهواتف صغيرة الحجم */
+        @media (max-width: 360px) {
+            body {
+                padding: 12px;
+            }
+            
+            .card {
+                padding: 20px 16px;
+                border-radius: 18px;
+            }
+            
+            .header h1 {
+                font-size: 22px;
+            }
+            
+            .header p {
+                font-size: 14px;
+            }
+            
+            input, textarea, .select-btn {
+                font-size: 15px;
+                padding: 14px 44px 14px 14px;
+            }
+            
+            .btn {
+                font-size: 16px;
+                padding: 16px 24px;
+            }
+        }
+
+
+        /* تحسينات للأجهزة ذات الشاشات الصغيرة جداً */
+        @media (max-height: 700px) {
+            .container {
+                padding: 4px 0;
+            }
+            
+            .card {
+                padding: 20px 18px;
+            }
+            
+            .header {
+                margin-bottom: 20px;
+            }
+            
+            .grid {
+                gap: 14px;
+            }
+        }
+
+
+        /* منع التكبير التلقائي في حقول الإدخال على iOS */
+        @media (max-width: 768px) {
+            input, textarea, select {
+                font-size: 16px !important;
+            }
+        }
+
+
+        /* تحسينات للظلال والتدرجات */
+        .card, .select-btn, .options, .overlay-card {
+            backdrop-filter: blur(10px);
+        }
+
+
+        /* تحسينات للتفاعل */
+        .input-group:focus-within .icon-slot {
+            color: var(--accent);
+        }
+
+
+        /* تحسينات للزر */
+        .btn-text {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card" role="main" aria-labelledby="formTitle">
+            <div class="header">
+                <h1 id="formTitle">اشترك الآن في كورس المونتاج الاحترافي</h1>
+                <p>املأ كل الحقول لتأمين مكانك — البيانات سترسل تلقائيًا وسيتم تأكيد الاشتراك.</p>
+            </div>
+
+
+            <!-- النموذج -->
+            <form id="signupForm" autocomplete="on" novalidate>
+                <div class="grid">
+
+
+                    <!-- الاسم -->
+                    <div class="input-group">
+                        <div class="icon-slot" aria-hidden="true">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <input name="name" type="text" placeholder="الاسم الكامل" required />
+                    </div>
+
+
+                    <!-- الايميل -->
+                    <div class="input-group">
+                        <div class="icon-slot" aria-hidden="true">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <input name="email" type="email" placeholder="البريد الإلكتروني" required />
+                    </div>
+
+
+                    <!-- الهاتف -->
+                    <div class="input-group">
+                        <div class="icon-slot" aria-hidden="true">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <input name="phone" type="tel" placeholder="رقم الهاتف" pattern="[\d+\- ()]{6,}" required />
+                    </div>
+
+
+                    <!-- العمر -->
+                    <div class="input-group">
+                        <div class="icon-slot" aria-hidden="true">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <input name="age" type="number" placeholder="العمر" min="10" max="100" required />
+                    </div>
+
+
+                    <!-- الجنس (custom select) -->
+                    <div class="input-group custom-select" data-name="gender">
+                        <div class="icon-slot" aria-hidden="true">
+                            <i class="fas fa-user-friends"></i>
+                        </div>
+
+
+                        <button type="button" class="select-btn" aria-haspopup="listbox" aria-expanded="false">
+                            <span class="selected-text placeholder">اختر الجنس</span>
+                            <span class="caret">
+                                <i class="fas fa-chevron-down"></i>
+                            </span>
+                        </button>
+
+
+                        <div class="options" role="listbox" tabindex="-1">
+                            <div class="option" data-value="ذكر" tabindex="0"><span class="opt-icon"><i class="fas fa-male"></i></span><span>ذكر</span></div>
+                            <div class="option" data-value="أنثى" tabindex="0"><span class="opt-icon"><i class="fas fa-female"></i></span><span>أنثى</span></div>
+                            <div class="option" data-value="آخر" tabindex="0"><span class="opt-icon"><i class="fas fa-user"></i></span><span>آخر</span></div>
+                        </div>
+
+
+                        <input type="hidden" name="gender" required />
+                    </div>
+
+
+                    <!-- الخبرة (custom select) -->
+                    <div class="input-group custom-select" data-name="experience">
+                        <div class="icon-slot" aria-hidden="true">
+                            <i class="fas fa-clock"></i>
+                        </div>
+
+
+                        <button type="button" class="select-btn" aria-haspopup="listbox" aria-expanded="false">
+                            <span class="selected-text placeholder">مدة الخبرة</span>
+                            <span class="caret">
+                                <i class="fas fa-chevron-down"></i>
+                            </span>
+                        </button>
+
+
+                        <div class="options" role="listbox" tabindex="-1">
+                            <div class="option" data-value="أكثر من سنة" tabindex="0"><span class="opt-icon"><i class="fas fa-star"></i></span><span>أكثر من سنة</span></div>
+                            <div class="option" data-value="12 شهر فأقل" tabindex="0"><span class="opt-icon"><i class="fas fa-hourglass-half"></i></span><span>12 شهر فأقل</span></div>
+                            <div class="option" data-value="9 شهور فأكثر" tabindex="0"><span class="opt-icon"><i class="fas fa-hourglass"></i></span><span>9 شهور فأكثر</span></div>
+                            <div class="option" data-value="6 شهور فأكثر" tabindex="0"><span class="opt-icon"><i class="fas fa-hourglass-start"></i></span><span>6 شهور فأكثر</span></div>
+                            <div class="option" data-value="3 شهور فأكثر" tabindex="0"><span class="opt-icon"><i class="fas fa-stopwatch"></i></span><span>3 شهور فأكثر</span></div>
+                            <div class="option" data-value="شهر فأكثر" tabindex="0"><span class="opt-icon"><i class="fas fa-calendar"></i></span><span>شهر فأكثر</span></div>
+                            <div class="option" data-value="أسابيع" tabindex="0"><span class="opt-icon"><i class="fas fa-calendar-week"></i></span><span>أسابيع</span></div>
+                            <div class="option" data-value="أيام" tabindex="0"><span class="opt-icon"><i class="fas fa-calendar-day"></i></span><span>أيام</span></div>
+                        </div>
+
+
+                        <input type="hidden" name="experience" required />
+                    </div>
+
+
+                    <!-- الأداة -->
+                    <div class="input-group custom-select" data-name="software">
+                        <div class="icon-slot" aria-hidden="true">
+                            <i class="fas fa-sliders-h"></i>
+                        </div>
+
+
+                        <button type="button" class="select-btn" aria-haspopup="listbox" aria-expanded="false">
+                            <span class="selected-text placeholder">أداة المونتاج المفضلة</span>
+                            <span class="caret"><i class="fas fa-chevron-down"></i></span>
+                        </button>
+
+
+                        <div class="options" role="listbox" tabindex="-1">
+                            <div class="option" data-value="CapCut" tabindex="0"><span class="opt-icon"><i class="fas fa-mobile-alt"></i></span><span>CapCut</span></div>
+                            <div class="option" data-value="Adobe Premiere" tabindex="0"><span class="opt-icon"><i class="fas fa-film"></i></span><span>Adobe Premiere</span></div>
+                            <div class="option" data-value="After Effects" tabindex="0"><span class="opt-icon"><i class="fas fa-magic"></i></span><span>After Effects</span></div>
+                            <div class="option" data-value="Final Cut" tabindex="0"><span class="opt-icon"><i class="fab fa-apple"></i></span><span>Final Cut</span></div>
+                        </div>
+
+
+                        <input type="hidden" name="software" required />
+                    </div>
+
+
+                    <!-- سبق دورات -->
+                    <div class="input-group custom-select" data-name="previous_courses">
+                        <div class="icon-slot" aria-hidden="true">
+                            <i class="fas fa-tv"></i>
+                        </div>
+
+
+                        <button type="button" class="select-btn" aria-haspopup="listbox" aria-expanded="false">
+                            <span class="selected-text placeholder">هل سبق حضور دورات؟</span>
+                            <span class="caret"><i class="fas fa-chevron-down"></i></span>
+                        </button>
+
+
+                        <div class="options" role="listbox" tabindex="-1">
+                            <div class="option" data-value="نعم" tabindex="0"><span class="opt-icon"><i class="fas fa-check"></i></span><span>نعم</span></div>
+                            <div class="option" data-value="لا" tabindex="0"><span class="opt-icon"><i class="fas fa-times"></i></span><span>لا</span></div>
+                        </div>
+
+
+                        <input type="hidden" name="previous_courses" required />
+                    </div>
+
+
+                    <!-- المدة التفصيلية -->
+                    <div class="input-group">
+                        <div class="icon-slot" aria-hidden="true">
+                            <i class="fas fa-history"></i>
+                        </div>
+                        <input name="duration" type="text" placeholder="المدة التفصيلية (مثال: 2 سنوات، 6 شهور)" required />
+                    </div>
+
+
+                    <!-- ملاحظات -->
+                    <div class="input-group full">
+                        <div class="icon-slot" aria-hidden="true" style="top: 20px; transform: none;">
+                            <i class="fas fa-comment-alt"></i>
+                        </div>
+                        <textarea name="notes" placeholder="ملاحظات إضافية أو أسئلة" required></textarea>
+                    </div>
+                </div>
+
+
+                <div class="actions">
+                    <button id="submitBtn" class="btn" type="submit">
+                        <span class="btn-text">
+                            <i class="fas fa-paper-plane" style="font-size: 16px;"></i>
+                            أرسل الاشتراك
+                        </span>
+                    </button>
+                </div>
+
+
+                <div id="msgSuccess" class="message success" role="status">تم إرسال البيانات — جاري تأكيد الاشتراك...</div>
+                <div id="msgError" class="message error" role="alert">حدث خطأ أثناء الإرسال. حاول مرة أخرى.</div>
+
+
+                <p class="note">لن نشارك بياناتك مع أي جهة خارجية — استخدام البيانات مقتصر على إدارة الكورس.</p>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- overlay final -->
+    <div id="overlay" class="overlay" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="overlay-card">
+            <div class="check" aria-hidden="true"><i class="fas fa-check"></i></div>
+            <h3>تم تسجيلك بنجاح!</h3>
+            <p id="overlayDetails">شكرًا لتسجيلك. سنقوم بالتواصل معك لتأكيد الاشتراك.</p>
+        </div>
+    </div>
+
+
+    <!-- EmailJS -->
+    <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+    <script>
+        /* === ضع public key هنا (آمن في المتصفح) === */
+        emailjs.init("wlTaZf7T4YKkSyn4a");
+
+
+        /* === سلوك القوائم المخصصة المبسطة === */
+        document.querySelectorAll('.custom-select').forEach(selectWrap => {
+            const btn = selectWrap.querySelector('.select-btn');
+            const opts = selectWrap.querySelector('.options');
+            const hidden = selectWrap.querySelector('input[type="hidden"]');
+            const selectedText = btn.querySelector('.selected-text');
+            const placeholder = btn.querySelector('.placeholder');
+
+
+            // فتح/إغلاق
+            btn.addEventListener('click', (e) => {
+                const isOpen = opts.classList.toggle('open');
+                selectWrap.classList.toggle('active', isOpen);
+                btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                if (isOpen) opts.querySelector('.option')?.focus();
+            });
+
+
+            // إغلاق عند النقر خارج
+            document.addEventListener('click', (e) => {
+                if (!selectWrap.contains(e.target)) {
+                    opts.classList.remove('open');
+                    selectWrap.classList.remove('active');
+                    btn.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+
+            // اختيار عنصر
+            opts.querySelectorAll('.option').forEach(opt => {
+                opt.addEventListener('click', () => {
+                    const v = opt.dataset.value;
+                    hidden.value = v;
+                    
+                    // تحديث العرض
+                    opts.querySelectorAll('.option').forEach(o => o.classList.remove('active'));
+                    opt.classList.add('active');
+                    selectedText.textContent = opt.textContent.trim();
+                    selectedText.classList.remove('placeholder');
+                    
+                    opts.classList.remove('open');
+                    selectWrap.classList.remove('active');
+                    btn.setAttribute('aria-expanded', 'false');
+                });
+
+
+                // دعم لوحة المفاتيح
+                opt.addEventListener('keydown', (ev) => {
+                    if (ev.key === 'Enter' || ev.key === ' ') {
+                        ev.preventDefault();
+                        opt.click();
+                    } else if (ev.key === 'ArrowDown') {
+                        ev.preventDefault();
+                        (opt.nextElementSibling || opts.querySelector('.option')).focus();
+                    } else if (ev.key === 'ArrowUp') {
+                        ev.preventDefault();
+                        (opt.previousElementSibling || opts.querySelector('.option:last-child')).focus();
+                    }
+                });
+            });
+
+
+            // فتح بالقيمة الافتراضية لو hidden فيه قيمة مسبقة
+            if (hidden.value) {
+                const found = opts.querySelector(`.option[data-value="${hidden.value}"]`);
+                if (found) {
+                    selectedText.textContent = found.textContent.trim();
+                    selectedText.classList.remove('placeholder');
+                    found.classList.add('active');
+                }
+            }
+        });
+
+
+        /* === إرسال الفورم عبر EmailJS === */
+        const form = document.getElementById('signupForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const btnText = submitBtn.querySelector('.btn-text');
+        const msgSuccess = document.getElementById('msgSuccess');
+        const msgError = document.getElementById('msgError');
+        const overlay = document.getElementById('overlay');
+
+
+        function setLoading(isLoading) {
+            if (isLoading) {
+                submitBtn.disabled = true;
+                btnText.innerHTML = '<span class="loader" aria-hidden="true"></span> جاري الإرسال...';
+            } else {
+                submitBtn.disabled = false;
+                btnText.innerHTML = '<i class="fas fa-paper-plane" style="font-size: 16px;"></i> أرسل الاشتراك';
+            }
+        }
+
+
+        function clearMessages() {
+            msgSuccess.style.display = 'none';
+            msgError.style.display = 'none';
+        }
+
+
+        function checkCustomRequired() {
+            const customs = document.querySelectorAll('.custom-select');
+            for (const c of customs) {
+                const hidden = c.querySelector('input[type="hidden"]');
+                if (hidden && hidden.hasAttribute('required') && !hidden.value) {
+                    msgError.innerText = 'الرجاء إكمال كل الحقول (بما في ذلك القوائم).';
+                    msgError.style.display = 'block';
+                    return false;
+                }
+            }
+            return true;
+        }
+
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            clearMessages();
+
+
+            // تحقق HTML5
+            if (!form.checkValidity()) {
+                msgError.innerText = 'الرجاء ملء كل الحقول المطلوبة بشكل صحيح.';
+                msgError.style.display = 'block';
+                
+                // إظهار أول حقل غير صالح
+                const firstInvalid = form.querySelector(':invalid');
+                if (firstInvalid) {
+                    firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    firstInvalid.focus();
+                }
+                
+                return;
+            }
+
+
+            // تحقق القوائم المخصصة
+            if (!checkCustomRequired()) return;
+
+
+            setLoading(true);
+
+
+            // إرسال عبر EmailJS
+            emailjs.sendForm('service_omxwukf', 'template_75ua5ok', this)
+                .then(function (response) {
+                    msgSuccess.style.display = 'block';
+                    setTimeout(() => {
+                        const name = form.querySelector('[name="name"]').value || '';
+                        const email = form.querySelector('[name="email"]').value || '';
+                        const experience = form.querySelector('[name="experience"]').value || '';
+                        document.getElementById('overlayDetails').innerText = `تم تسجيل ${name} (${email}) — مدة الخبرة: ${experience}. سيتم التواصل معك لتأكيد الاشتراك.`;
+
+
+                        overlay.classList.add('show');
+                        overlay.setAttribute('aria-hidden', 'false');
+
+
+                        // تعطيل كل عناصر النموذج لحظر التفاعل
+                        form.querySelectorAll('input, textarea, button').forEach(el => el.disabled = true);
+                        form.querySelectorAll('input[type="hidden"]').forEach(h => h.disabled = true);
+
+
+                        setLoading(false);
+                    }, 900);
+                }, function (error) {
+                    console.error('EmailJS error:', error);
+                    msgError.innerText = 'حدث خطأ أثناء الإرسال. حاول مرة أخرى.';
+                    msgError.style.display = 'block';
+                    setLoading(false);
+                });
+        });
+    </script>
+</body>
+</html>
